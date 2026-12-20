@@ -14,6 +14,9 @@ LINE = (
 
 
 def main() -> None:
+    # Gate guard: exactly one sentence within the 1-240 character limit.
+    assert 1 <= len(LINE) <= 240
+    assert LINE.endswith(".") and LINE.count(".") == 1
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, "entry.txt")
